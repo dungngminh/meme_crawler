@@ -1,35 +1,17 @@
-import 'dart:io';
-
 import 'package:myapp/crawler/img_flip_crawler.dart';
-import 'package:myapp/di/dependence_provider.dart';
-import 'package:myapp/io/appwrite_io.dart';
+import 'package:myapp/io/d1_io.dart';
 
 Future<void> main() async {
-  final projectId = Platform.environment['APPWRITE_PROJECT_ID'];
-  final key = Platform.environment['APPWRITE_KEY'];
-
-  if (projectId == null || key == null) {
-    throw Exception('Please provide APPWRITE_PROJECT_ID and APPWRITE_KEY');
-  }
-
-  final client = DependenceProvider.provieClient(
-    project: projectId,
-    key: key,
-  );
-  final database = DependenceProvider.provieDatabase(client: client);
-  final ioAppWrite = AppwriteIo(databases: database);
-
+  final d1 = D1Io.fromEnvironment();
   final imgFlipCrawler = ImgFlipCrawler(
     templateUrl: 'https://imgflip.com/memetemplates?sort=top-new&page=',
   );
-  await imgFlipCrawler.start(
-    onMemeTemplateFound: (memeTemplate) async {
-      await ioAppWrite.save(
-        databaseId: 'meme_maker',
-        collectionId: 'trending_meme',
-        data: memeTemplate,
-      );
-    },
+  final found = await imgFlipCrawler.start(
+    onMemeTemplateFound: (memeTemplate) =>
+        d1.save(table: 'trending_meme', data: memeTemplate),
   );
+  if (found.isEmpty) {
+    throw Exception('No meme template found, imgflip may have blocked us');
+  }
   print('✅✅✅ Done crawling meme templates');
 }
