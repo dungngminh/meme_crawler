@@ -1,7 +1,10 @@
 import 'package:myapp/crawler/img_flip_crawler.dart';
 import 'package:myapp/io/d1_io.dart';
+import 'package:myapp/util/run_with_retry.dart';
 
-Future<void> main() async {
+Future<void> main() => runWithRetry(_crawl);
+
+Future<void> _crawl() async {
   final d1 = D1Io.fromEnvironment();
   final imgFlipCrawler = ImgFlipCrawler(
     templateUrl: 'https://imgflip.com/memetemplates?sort=top-new&page=',

@@ -265,14 +265,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "2.4.0"
-  image_size_getter_http_input:
-    dependency: "direct main"
-    description:
-      name: image_size_getter_http_input
-      sha256: "18a27b6c1021955579cb32ef5b78a1103949fcbd36482076e788e43ab7f8ef65"
-      url: "https://pub.dev"
-    source: hosted
-    version: "2.0.0"
   io:
     dependency: transitive
     description:
